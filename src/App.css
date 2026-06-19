@@ -1,0 +1,338 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ── Variables de color ── */
+:root {
+  --bg:     #000000;
+  --bg2:    #0d0000;
+  --rojo:   #FF2200;
+  --naranja:#FF6B00;
+  --amarillo:#FFD700;
+  --tinta:  #FFE4C4;
+  --muted:  #996644;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--tinta);
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+}
+
+/* Scanlines sobre toda la pantalla */
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent, transparent 2px,
+    rgba(0,0,0,.15) 2px, rgba(0,0,0,.15) 4px
+  );
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* Grid de fondo rojo tenue */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,34,0,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,34,0,.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── App container ── */
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+
+/* ── HEADER ── */
+header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.header-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .75em;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--naranja);
+  display: block;
+  margin-bottom: 10px;
+}
+.header-label::before { content: "// "; color: var(--rojo); }
+
+header h1 {
+  font-size: clamp(36px, 6vw, 70px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  line-height: 1;
+}
+header h1 span {
+  color: var(--rojo);
+  text-shadow: 0 0 28px rgba(255,34,0,.6);
+}
+
+.header-sub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .78em;
+  color: var(--muted);
+  margin-top: 10px;
+  letter-spacing: .1em;
+}
+
+.divisor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px auto 0;
+  max-width: 360px;
+}
+.divisor::before,
+.divisor::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rojo), transparent);
+}
+.divisor span {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .65em;
+  color: var(--rojo);
+}
+
+/* ── GRID ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+/* ── CARTA ── */
+.carta {
+  position: relative;
+  background: var(--bg2);
+  border: 1px solid rgba(255,107,0,.3);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% 100%,
+    16px 100%,
+    0 calc(100% - 16px)
+  );
+  padding: 22px;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.carta:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255,107,0,.7);
+  box-shadow: 0 0 28px rgba(255,34,0,.25);
+}
+
+/* Triángulo superior derecho */
+.carta::before {
+  content: "";
+  position: absolute; top: 0; right: 0;
+  width: 0; height: 0;
+  border-style: solid;
+  border-width: 0 16px 16px 0;
+  border-color: transparent var(--naranja) transparent transparent;
+}
+
+/* Esquina inferior izquierda */
+.carta::after {
+  content: "";
+  position: absolute; bottom: 0; left: 0;
+  width: 16px; height: 16px;
+  border-left: 1px solid var(--naranja);
+  border-bottom: 1px solid var(--naranja);
+  opacity: .5;
+}
+
+/* Carta legendaria */
+.carta.legendaria {
+  border-color: rgba(255,215,0,.5);
+  background: linear-gradient(135deg, #0d0500, #100800);
+}
+.carta.legendaria::before {
+  border-color: transparent var(--amarillo) transparent transparent;
+}
+.carta.legendaria::after {
+  border-color: var(--amarillo);
+  opacity: .7;
+}
+.carta.legendaria:hover {
+  box-shadow: 0 0 28px rgba(255,215,0,.25);
+}
+
+/* Emoji */
+.carta-emoji {
+  font-size: 50px;
+  display: block;
+  margin-bottom: 10px;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(255,107,0,.5));
+}
+
+/* Badge LEGENDARIA */
+.badge-legendaria {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .62em;
+  letter-spacing: .15em;
+  color: var(--amarillo);
+  border: 1px solid rgba(255,215,0,.5);
+  background: rgba(255,215,0,.07);
+  padding: .2em .6em;
+  margin-bottom: 10px;
+  animation: parpadeo 3s infinite;
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+}
+@keyframes parpadeo {
+  0%, 100% { box-shadow: none; }
+  50%       { box-shadow: 0 0 10px rgba(255,215,0,.4); }
+}
+
+/* Nombre y tipo */
+.carta-nombre {
+  font-size: 1.5em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.carta-tipo {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .72em;
+  color: var(--muted);
+  letter-spacing: .08em;
+  margin-bottom: 14px;
+}
+.carta-tipo span { color: var(--naranja); }
+
+/* Barra de poder */
+.barra-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.barra-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .66em;
+  color: var(--muted);
+  letter-spacing: .08em;
+}
+.barra-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(255,255,255,.05);
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+}
+.barra-fill {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--rojo), var(--amarillo));
+  transition: width 1s ease;
+}
+.carta.legendaria .barra-fill {
+  background: linear-gradient(90deg, var(--naranja), var(--amarillo));
+  box-shadow: 0 0 8px rgba(255,215,0,.5);
+}
+.barra-num {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .72em;
+  font-weight: 700;
+  color: var(--naranja);
+  min-width: 2.2em;
+  text-align: right;
+}
+.carta.legendaria .barra-num { color: var(--amarillo); }
+
+/* Botón Ver carta */
+.btn-ver {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(255,107,0,.4);
+  color: var(--naranja);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1em;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  padding: .5em 1em;
+  cursor: pointer;
+  transition: .2s;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.btn-ver:hover {
+  background: rgba(255,107,0,.12);
+  border-color: var(--naranja);
+  color: var(--amarillo);
+  box-shadow: 0 0 14px rgba(255,107,0,.3);
+}
+.carta.legendaria .btn-ver {
+  border-color: rgba(255,215,0,.4);
+  color: var(--amarillo);
+}
+.carta.legendaria .btn-ver:hover {
+  background: rgba(255,215,0,.1);
+  box-shadow: 0 0 14px rgba(255,215,0,.3);
+}
+
+/* Botón Like */
+.btn-like {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(255,34,0,.3);
+  color: var(--muted);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .72em;
+  letter-spacing: .1em;
+  padding: .4em .8em;
+  cursor: pointer;
+  transition: .2s;
+  margin-top: 8px;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+}
+.btn-like:hover,
+.btn-like.activo {
+  background: rgba(255,34,0,.1);
+  border-color: var(--rojo);
+  color: var(--rojo);
+  box-shadow: 0 0 10px rgba(255,34,0,.3);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin-top: 48px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: .68em;
+  color: var(--muted);
+  letter-spacing: .15em;
+  opacity: .5;
+}
